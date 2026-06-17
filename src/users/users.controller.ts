@@ -1,6 +1,14 @@
 import { Controller, Get, Param, Query } from '@nestjs/common';
-import { CursorPaginationDto } from './dto/cursor-pagination.dto';
-import { OffsetPaginationDto } from './dto/offset-pagination.dto';
+import { ZodValidationPipe } from '../common/pipes/zod-validation.pipe';
+import {
+  CursorPaginationSchema,
+  OffsetPaginationSchema,
+  UserIdSchema,
+} from './dto/users.dto';
+import type {
+  CursorPaginationDto,
+  OffsetPaginationDto,
+} from './dto/users.dto';
 import { UsersService } from './users.service';
 
 @Controller('users')
@@ -13,17 +21,25 @@ export class UsersController {
   }
 
   @Get('offset')
-  getUsersWithOffset(@Query() query: OffsetPaginationDto) {
+  getUsersWithOffset(
+    @Query(new ZodValidationPipe(OffsetPaginationSchema))
+    query: OffsetPaginationDto,
+  ) {
     return this.usersService.getUsersWithOffset(query);
   }
 
   @Get('cursor')
-  getUsersWithCursor(@Query() query: CursorPaginationDto) {
+  getUsersWithCursor(
+    @Query(new ZodValidationPipe(CursorPaginationSchema))
+    query: CursorPaginationDto,
+  ) {
     return this.usersService.getUsersWithCursor(query);
   }
 
   @Get(':id')
-  getUserById(@Param('id') id: string) {
+  getUserById(
+    @Param('id', new ZodValidationPipe(UserIdSchema)) id: number,
+  ) {
     return this.usersService.getUserById(id);
   }
 }

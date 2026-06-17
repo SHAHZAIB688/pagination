@@ -75,12 +75,16 @@ These params work on both `/users/offset` and `/users/cursor`:
 | `role` | string | Exact match (e.g. `user`, `admin`, `manager`) |
 | `country` | string | Exact match (e.g. `Pakistan`, `USA`) |
 | `status` | boolean | `true` or `false` |
+| `sortBy` | string | `id`, `name`, `last_name`, `email`, `role`, `country`, `status` (default: `id`) |
+| `sortOrder` | string | `asc` or `desc` (default: `asc`) |
 
 Example:
 
 ```
-GET /users/offset?search=ali&role=user&country=Pakistan&status=true&offset=0&limit=10
+GET /users/offset?search=ali&role=user&sortBy=name&sortOrder=asc&offset=0&limit=10
 ```
+
+See [docs/SORTING-GUIDE.md](docs/SORTING-GUIDE.md) for sorting examples and rules.
 
 ## Pagination concept
 
@@ -127,12 +131,14 @@ GET /users/offset?offset=0&limit=5&role=admin
     "total": 10,
     "offset": 0,
     "limit": 5,
+    "sortBy": "id",
+    "sortOrder": "asc",
     "hasMore": true
   }
 }
 ```
 
-Use `meta.total` for total matching records and `meta.hasMore` to know if another page exists.
+Use `meta.total` for total matching records and `meta.hasMore` to know if another page exists. Use `sortBy` and `sortOrder` on `/users/offset` for any allowed field; cursor pagination supports `sortBy=id` only.
 
 ### Cursor pagination
 
